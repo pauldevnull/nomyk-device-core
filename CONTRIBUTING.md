@@ -33,6 +33,8 @@ python -m json.tool schemas/telemetry.schema.json
 python -m json.tool schemas/device-config.schema.json
 python -m json.tool examples/valid-telemetry.json
 python -m json.tool examples/device-config.json
+python -m pip install -r requirements-dev.txt
+python scripts/validate_examples.py
 ```
 
 From `reference-firmware/`:

@@ -19,6 +19,7 @@ add_executable(nomyk-reference-tests
   tests/reference_tests.cpp
   src/sensors/Calibration.cpp
   src/status-light/StatusLight.cpp
+  src/telemetry/Telemetry.cpp
 )
 
 target_compile_features(nomyk-reference-tests PRIVATE cxx_std_17)

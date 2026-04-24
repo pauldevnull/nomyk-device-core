@@ -4,10 +4,9 @@ This public repository is meant to stay stable. It should document architectural
 
 ## Near Term
 
-- Add small tests for reference calibration logic.
-- Add schema examples for valid and invalid telemetry payloads.
 - Add rendered diagram previews to the README.
-- Add a glossary for embedded and IoT terms.
+- Add more reference firmware tests for telemetry serialization.
+- Add schema validation examples for more negative cases.
 
 ## Later
 

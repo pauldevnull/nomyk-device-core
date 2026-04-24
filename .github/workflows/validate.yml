@@ -27,6 +27,12 @@ jobs:
           python -m json.tool examples/device-config.json > /dev/null
           python -m json.tool examples/invalid-telemetry-missing-quality.json > /dev/null
 
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Validate example payloads against schemas
+        run: python scripts/validate_examples.py
+
       - name: Check for common sensitive markers
         shell: bash
         run: |
