@@ -22,6 +22,24 @@ flowchart LR
 
 The device reads physical sensors, hides hardware details behind adapters, normalizes raw values through calibration profiles, emits versioned telemetry, and reflects state locally through a prioritized LED status system. The cloud side is represented as a boundary so the public repo can show data-flow concepts without exposing private infrastructure.
 
+## Visual Walkthrough
+
+The core device loop is intentionally simple: sample, calibrate, classify, indicate, and publish.
+
+```mermaid
+flowchart TD
+  Wake[Wake or scheduled tick] --> Sample[Sample sensors]
+  Sample --> Normalize[Apply calibration]
+  Normalize --> Quality[Attach quality flags]
+  Quality --> PlantState[Classify plant state]
+  PlantState --> Light[Update status light]
+  Quality --> Envelope[Build telemetry envelope]
+  Envelope --> Publish[Publish or queue]
+  Publish --> Sleep[Wait for next interval]
+```
+
+The public reference focuses on the durable boundaries around that loop. For a fuller diagram set, see [Visual Guide](docs/visual-guide.md).
+
 ## What This Repo Shows
 
 - How a plant-sensing device can separate hardware adapters from product logic.
@@ -40,6 +58,7 @@ The device reads physical sensors, hides hardware details behind adapters, norma
 | Device configuration | [schemas/device-config.schema.json](schemas/device-config.schema.json) |
 | Local status feedback | [docs/led-status-system.md](docs/led-status-system.md) |
 | Cloud data flow | [docs/cloud-data-flow.md](docs/cloud-data-flow.md) |
+| Visual walkthrough | [docs/visual-guide.md](docs/visual-guide.md) |
 | Design tradeoffs | [docs/design-decisions.md](docs/design-decisions.md) |
 | Terms and vocabulary | [docs/glossary.md](docs/glossary.md) |
 
@@ -69,8 +88,8 @@ This repo intentionally contains generic reference material only. It does not in
 
 1. Read [Architecture](docs/architecture.md) for the system shape.
 2. Review [Telemetry Model](docs/telemetry-model.md) and [Calibration](docs/calibration.md) for the data pipeline.
-3. Read [Design Decisions](docs/design-decisions.md) for the tradeoffs behind the public reference.
-4. Open the Mermaid diagrams in `diagrams/` with any Mermaid-compatible viewer.
+3. Scan [Visual Guide](docs/visual-guide.md) for the main diagrams.
+4. Read [Design Decisions](docs/design-decisions.md) for the tradeoffs behind the public reference.
 5. Inspect `examples/` for safe payloads that match the public schemas.
 6. Browse [reference-firmware](reference-firmware/README.md) for a dependency-free C++ sketch of the device loop.
 

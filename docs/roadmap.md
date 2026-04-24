@@ -4,9 +4,9 @@ This public repository is meant to stay stable. It should document architectural
 
 ## Near Term
 
-- Add rendered diagram previews to the README.
 - Add more reference firmware tests for telemetry serialization.
 - Add schema validation examples for more negative cases.
+- Add optional rendered diagram assets if GitHub Mermaid rendering is not enough.
 
 ## Later
 
