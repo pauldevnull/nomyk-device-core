@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "device_id": "demo-device-001",
+  "firmware_version": "0.1.0-reference",
+  "recorded_at": "2026-04-24T07:30:00Z",
+  "sequence": 43,
+  "readings": [
+    {
+      "kind": "soil_moisture",
+      "unit": "percent",
+      "value": 69.1
+    }
+  ],
+  "device_status": {
+    "uptime_seconds": 3900
+  }
+}

@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph Device
+    Sensors[Plant and environment sensors]
+    Adapters[Sensor adapters]
+    Calibration[Calibration service]
+    Runtime[Device runtime]
+    Status[Status light]
+    Queue[Telemetry queue]
+  end
+
+  subgraph CloudBoundary[Cloud boundary]
+    Ingest[Telemetry ingestion]
+    Config[Config delivery]
+    Insights[Rules and insights]
+  end
+
+  Sensors --> Adapters
+  Adapters --> Calibration
+  Calibration --> Runtime
+  Runtime --> Status
+  Runtime --> Queue
+  Queue --> Ingest
+  Ingest --> Insights
+  Config --> Runtime

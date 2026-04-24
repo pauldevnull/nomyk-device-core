@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/nomyk-device-core/schemas/device-config.schema.json",
+  "title": "Nomyk Reference Device Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "device_id",
+    "sample_interval_seconds",
+    "telemetry_interval_seconds",
+    "status_light",
+    "calibration"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "sample_interval_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 86400
+    },
+    "telemetry_interval_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 86400
+    },
+    "status_light": {
+      "$ref": "#/$defs/status_light"
+    },
+    "calibration": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/calibration_profile"
+      }
+    }
+  },
+  "$defs": {
+    "status_light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "brightness_percent"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "brightness_percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "quiet_hours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "start_local",
+            "end_local"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "start_local": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            "end_local": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            }
+          }
+        }
+      }
+    },
+    "calibration_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration_id",
+        "sensor_kind",
+        "raw_low",
+        "raw_high",
+        "low_label",
+        "high_label"
+      ],
+      "properties": {
+        "calibration_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sensor_kind": {
+          "type": "string",
+          "enum": [
+            "soil_moisture"
+          ]
+        },
+        "raw_low": {
+          "type": "number"
+        },
+        "raw_high": {
+          "type": "number"
+        },
+        "low_label": {
+          "type": "string",
+          "enum": [
+            "dry",
+            "wet"
+          ]
+        },
+        "high_label": {
+          "type": "string",
+          "enum": [
+            "dry",
+            "wet"
+          ]
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

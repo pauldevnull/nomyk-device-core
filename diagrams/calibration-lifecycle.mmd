@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> DefaultProfile
+  DefaultProfile --> DryAnchorCaptured: capture dry anchor
+  DryAnchorCaptured --> WetAnchorCaptured: capture wet anchor
+  WetAnchorCaptured --> Validating
+  Validating --> Active: anchors valid
+  Validating --> Incomplete: anchors invalid
+  Incomplete --> DryAnchorCaptured: recapture
+  Active --> Active: runtime normalization
+  Active --> Retired: new profile created
+  Retired --> [*]

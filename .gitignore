@@ -1,0 +1,14 @@
+.pio/
+.vscode/
+.idea/
+build/
+dist/
+*.o
+*.obj
+*.exe
+*.bin
+*.elf
+*.map
+*.log
+.DS_Store
+Thumbs.db

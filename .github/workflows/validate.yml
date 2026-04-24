@@ -1,0 +1,56 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-and-schemas:
+    name: Docs and schema sanity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON syntax
+        run: |
+          python -m json.tool schemas/telemetry.schema.json > /dev/null
+          python -m json.tool schemas/device-config.schema.json > /dev/null
+          python -m json.tool examples/valid-telemetry.json > /dev/null
+          python -m json.tool examples/device-config.json > /dev/null
+          python -m json.tool examples/invalid-telemetry-missing-quality.json > /dev/null
+
+      - name: Check for common sensitive markers
+        shell: bash
+        run: |
+          ! grep -RInE "(api[_-]?key|secret|token|password)[[:space:]]*[:=][[:space:]]*['\"]?[A-Za-z0-9_./+=:-]{12,}|BEGIN (RSA|OPENSSH|EC|PRIVATE)|mqtt://|amazonaws|firebase|supabase" \
+            --exclude-dir=.git \
+            --exclude=validate.yml \
+            .
+
+  reference-firmware:
+    name: Reference firmware tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure
+        working-directory: reference-firmware
+        run: cmake -S . -B build
+
+      - name: Build
+        working-directory: reference-firmware
+        run: cmake --build build
+
+      - name: Test
+        working-directory: reference-firmware
+        run: ctest --test-dir build --output-on-failure

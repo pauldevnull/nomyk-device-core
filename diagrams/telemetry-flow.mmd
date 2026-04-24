@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant Sensor
+  participant Adapter
+  participant Calibration
+  participant Runtime
+  participant Cloud
+
+  Runtime->>Adapter: sample()
+  Adapter->>Sensor: read physical signal
+  Sensor-->>Adapter: raw value
+  Adapter-->>Runtime: typed raw reading
+  Runtime->>Calibration: normalize(raw, profile)
+  Calibration-->>Runtime: calibrated reading + quality
+  Runtime->>Runtime: build telemetry envelope
+  Runtime->>Cloud: publish envelope
+  Cloud-->>Runtime: ack or retry signal

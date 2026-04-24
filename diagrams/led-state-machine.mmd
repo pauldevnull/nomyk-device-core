@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> Booting
+  Booting --> Provisioning: no network config
+  Booting --> Connecting: config available
+  Provisioning --> Connecting: credentials received
+  Connecting --> PlantAmbient: connected
+  Connecting --> NetworkFault: timeout
+  PlantAmbient --> Event: short-lived feedback
+  Event --> PlantAmbient: event expires
+  PlantAmbient --> SensorFault: invalid sensor
+  NetworkFault --> Connecting: retry
+  SensorFault --> PlantAmbient: reading recovers
+  PlantAmbient --> Quiet: quiet hours
+  Quiet --> PlantAmbient: quiet hours end

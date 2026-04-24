@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "device_id": "demo-device-001",
+  "sample_interval_seconds": 300,
+  "telemetry_interval_seconds": 900,
+  "status_light": {
+    "enabled": true,
+    "brightness_percent": 35,
+    "quiet_hours": {
+      "enabled": true,
+      "start_local": "22:00",
+      "end_local": "07:00"
+    }
+  },
+  "calibration": [
+    {
+      "calibration_id": "soil-profile-v1",
+      "sensor_kind": "soil_moisture",
+      "raw_low": 3100,
+      "raw_high": 1320,
+      "low_label": "dry",
+      "high_label": "wet",
+      "valid_from": "2026-04-24T00:00:00Z"
+    }
+  ]
+}

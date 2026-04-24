@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "device_id": "demo-device-001",
+  "firmware_version": "0.1.0-reference",
+  "recorded_at": "2026-04-24T07:30:00Z",
+  "sequence": 42,
+  "readings": [
+    {
+      "kind": "soil_moisture",
+      "unit": "percent",
+      "value": 69.1,
+      "raw": {
+        "kind": "adc",
+        "value": 1870
+      },
+      "quality": "ok",
+      "calibration_id": "soil-profile-v1"
+    },
+    {
+      "kind": "soil_temperature",
+      "unit": "celsius",
+      "value": 21.8,
+      "quality": "ok"
+    },
+    {
+      "kind": "air_temperature",
+      "unit": "celsius",
+      "value": 23.2,
+      "quality": "ok"
+    },
+    {
+      "kind": "relative_humidity",
+      "unit": "percent",
+      "value": 48,
+      "quality": "ok"
+    },
+    {
+      "kind": "ambient_light",
+      "unit": "lux",
+      "value": 840,
+      "quality": "ok"
+    }
+  ],
+  "device_status": {
+    "battery_percent": 82,
+    "network_rssi_dbm": -58,
+    "uptime_seconds": 3600
+  }
+}

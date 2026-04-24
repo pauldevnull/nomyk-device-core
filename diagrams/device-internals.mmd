@@ -1,0 +1,24 @@
+flowchart TB
+  MCU[Microcontroller runtime]
+  Scheduler[Sampling scheduler]
+  Store[Local config and calibration store]
+  Moisture[Soil moisture adapter]
+  Climate[Climate adapter]
+  Light[Light adapter]
+  Cal[Calibration and quality flags]
+  Led[Status-light controller]
+  Tx[Telemetry publisher]
+
+  MCU --> Scheduler
+  MCU --> Store
+  Scheduler --> Moisture
+  Scheduler --> Climate
+  Scheduler --> Light
+  Moisture --> Cal
+  Climate --> Cal
+  Light --> Cal
+  Cal --> Led
+  Cal --> Tx
+  Store --> Cal
+  Store --> Led
+  Store --> Tx
